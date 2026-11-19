@@ -90,7 +90,7 @@ public class FacilityPlanModelConvertor
     }
 
     private static Location toLocation(LocationDTO dto) {
-        return new Location(dto.latitude(), dto.longitude());
+        return Location.of(dto.latitude(), dto.longitude());
     }
 
     private static <T> T require(Map<String, T> map, String id, String kind) {

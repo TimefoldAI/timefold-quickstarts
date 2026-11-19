@@ -97,7 +97,7 @@ public final class TestHelper {
      */
     public static long drivingTimeSeconds(double fromLatitude, double fromLongitude, double toLatitude,
             double toLongitude) {
-        return provider.calculateTravelTime(new Location(fromLatitude, fromLongitude), new Location(toLatitude, toLongitude));
+        return provider.calculateTravelTime(Location.of(fromLatitude, fromLongitude), Location.of(toLatitude, toLongitude));
     }
 
     public static final class VehicleDTOBuilder {
@@ -221,7 +221,7 @@ public final class TestHelper {
         }
 
         public Vehicle build() {
-            return new Vehicle(id, capacity, new Location(latitude, longitude), departureTime);
+            return new Vehicle(id, capacity, Location.of(latitude, longitude), departureTime);
         }
     }
 
@@ -273,7 +273,7 @@ public final class TestHelper {
         }
 
         public Visit build() {
-            return new Visit(id, name, new Location(latitude, longitude), demand, minStartTime, maxEndTime,
+            return new Visit(id, name, Location.of(latitude, longitude), demand, minStartTime, maxEndTime,
                     serviceDuration);
         }
     }

@@ -84,7 +84,7 @@ public class VehicleRoutePlanModelConvertor implements
     }
 
     private static Location toLocation(LocationInputDTO dto) {
-        return new Location(dto.latitude(), dto.longitude());
+        return Location.of(dto.latitude(), dto.longitude());
     }
 
     private static Vehicle toVehicle(VehicleInputDTO dto) {
