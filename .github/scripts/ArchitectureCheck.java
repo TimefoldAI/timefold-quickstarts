@@ -52,14 +52,14 @@ public final class ArchitectureCheck {
 
     private static final String MODEL_INPUT_METRICS = "ai.timefold.solver.service.definition.api.metrics.ModelInputMetrics";
     private static final String MODEL_OUTPUT_METRICS = "ai.timefold.solver.service.definition.api.metrics.ModelOutputMetrics";
-    private static final String ABSTRACT_ISSUE = "ai.timefold.solver.service.definition.api.validation.AbstractIssue";
+    private static final String ABSTRACT_ISSUE = "ai.timefold.solver.service.definition.api.dto.validation.issue.AbstractIssue";
     private static final String SCHEMA_ANNOTATION = "org.eclipse.microprofile.openapi.annotations.media.Schema";
     private static final String PLANNING_ID = "ai.timefold.solver.core.api.domain.common.PlanningId";
     private static final String PLANNING_SOLUTION = "ai.timefold.solver.core.api.domain.solution.PlanningSolution";
     private static final String PLANNING_VARIABLE = "ai.timefold.solver.core.api.domain.variable.PlanningVariable";
     private static final String PLANNING_LIST_VARIABLE = "ai.timefold.solver.core.api.domain.variable.PlanningListVariable";
     private static final String ABSTRACT_BASIC_DEMO_DATA_GENERATOR =
-            "ai.timefold.solver.service.definition.api.data.AbstractBasicDemoDataGenerator";
+            "ai.timefold.solver.service.definition.preview.api.demo.AbstractBasicDemoDataGenerator";
 
     // Set per model before the rules run; the source-scanning conditions need them.
     private static Path moduleRoot;
@@ -942,7 +942,7 @@ public final class ArchitectureCheck {
 
         // The Service Module reflectively instantiates ModelConfigOverrides implementations with a
         // no-argument constructor at build time to generate the default config profile.
-        private static final String MODEL_CONFIG_OVERRIDES = "ai.timefold.solver.service.definition.api.ModelConfigOverrides";
+        private static final String MODEL_CONFIG_OVERRIDES = "ai.timefold.solver.service.definition.api.dto.dataset.ModelConfigOverrides";
 
         private DtoRecordConstructorCondition() {
             super("declare a compact constructor exactly when normalizing optional collection/map or nested DTO fields");
