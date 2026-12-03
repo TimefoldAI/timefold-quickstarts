@@ -43,6 +43,10 @@ QUICKSTART_DIRS=(
     "vehicle-routing"
     "tournament-scheduling"
     "facility-location"
+    "project-job-scheduling"
+    "school-timetabling"
+    "order-picking"
+    "employee-scheduling"
 )
 
 # Metadata needed to render each quickstart's index.html from the shared
@@ -62,6 +66,10 @@ quickstart_name() {
         food-packaging) echo "Food Packaging" ;;
         vehicle-routing) echo "Vehicle Routing" ;;
         tournament-scheduling) echo "Tournament Scheduling" ;;
+        project-job-scheduling) echo "Project Job Scheduling" ;;
+        school-timetabling) echo "School Timetabling" ;;
+        order-picking) echo "Order Picking" ;;
+        employee-scheduling) echo "Employee Scheduling" ;;
         *) echo "quickstart_name: unknown quickstart '$1'" >&2; exit 1 ;;
     esac
 }
@@ -79,6 +87,10 @@ quickstart_utm_content() {
         food-packaging) echo "food-packaging-java" ;;
         vehicle-routing) echo "vehicle-routing-java" ;;
         tournament-scheduling) echo "tournament-scheduling-java" ;;
+        project-job-scheduling) echo "project-job-scheduling-java" ;;
+        school-timetabling) echo "school-timetabling-java" ;;
+        order-picking) echo "order-picking-java" ;;
+        employee-scheduling) echo "employee-scheduling-java" ;;
         *) echo "quickstart_utm_content: unknown quickstart '$1'" >&2; exit 1 ;;
     esac
 }
@@ -97,6 +109,10 @@ quickstart_features() {
         vehicle-routing) echo "vis-timeline leaflet color-picker custom-css" ;;
         tournament-scheduling) echo "vis-timeline color-picker" ;;
         facility-location) echo "leaflet custom-css" ;;
+        project-job-scheduling) echo "vis-timeline color-picker" ;;
+        school-timetabling) echo "color-picker" ;;
+        order-picking) echo "color-picker custom-css" ;;
+        employee-scheduling) echo "vis-timeline" ;;
         *) echo "quickstart_features: unknown quickstart '$1'" >&2; exit 1 ;;
     esac
 }

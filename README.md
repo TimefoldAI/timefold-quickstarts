@@ -13,21 +13,21 @@ It shows different use cases and basic implementations to get you started on you
 
 | Use Case                                                                | Notable Solver Concepts                                                  |
 |-------------------------------------------------------------------------|--------------------------------------------------------------------------|
-| 🚚 <a href="#-vehicle-routing">Vehicle Routing</a>                      | Service Model, Map Integration, Planning List Variable, Shadow Variables |
+| 🚚 <a href="#-vehicle-routing">Vehicle Routing</a>                      | Map Integration, Planning List Variable, Shadow Variables                |
 | 🧑 <a href="#-employee-scheduling">Employee Scheduling</a>              | Load Balancing                                                           |
-| 🛠️ <a href="#-maintenance-scheduling">Maintenance Scheduling</a>       | Service Model, TimeGrain, Shadow Variable, Variable Listener             |
-| 📦 <a href="#-food-packaging">Food Packaging</a>                        | Service Model, Mixed Model, Shadow Variables, Pinning                    |
-| 🛒 <a href="#-order-picking">Order Picking</a>                          | Chained Planning Variable, Shadow Variables                              |
+| 🛠️ <a href="#-maintenance-scheduling">Maintenance Scheduling</a>       | TimeGrain, Shadow Variable, Variable Listener                            |
+| 📦 <a href="#-food-packaging">Food Packaging</a>                        | Mixed Model, Shadow Variables, Pinning                                   |
+| 🛒 <a href="#-order-picking">Order Picking</a>                          | Planning List Variable, Shadow Variables                                 |
 | 🏫 <a href="#-school-timetabling">School Timetabling</a>                | Timeslot                                                                 |
-| 🏭 <a href="#-facility-location-problem">Facility Location Problem</a>  | Service Model, Shadow Variable                                |
-| 🎤 <a href="#-conference-scheduling">Conference Scheduling</a>          | Service Model, ValueRange on Entity, Timeslot, Justifications            |
-| 🛏️ <a href="#-bed-allocation-scheduling">Bed Allocation Scheduling</a> | Service Model, Allows Unassigned, Pinning                                |
-| 🛫 <a href="#-flight-crew-scheduling">Flight Crew Scheduling</a>        |                                                                          |
-| 👥 <a href="#-meeting-scheduling">Meeting Scheduling</a>                | Service Model, TimeGrain, Justifications                                 |
-| ✅ <a href="#-task-assigning">Task Assigning</a>                         | Service Model, Chained Through Time, Allows Unassigned                   |
-| 📆 <a href="#-project-job-scheduling">Project Job Scheduling</a>        | Shadow Variables, Variable Listener, Strength Comparator                 |
-| 🏆 <a href="#-sports-league-scheduling">Sports League Scheduling</a>    | Service Model, Consecutive Sequences, Justifications                     |
-| 🏅 <a href="#-tournament-scheduling">Tournament Scheduling</a>          | Service Model, Pinning, Load Balancing                        |
+| 🏭 <a href="#-facility-location-problem">Facility Location Problem</a>  | Shadow Variable                                                          |
+| 🎤 <a href="#-conference-scheduling">Conference Scheduling</a>          | ValueRange on Entity, Timeslot, Justifications                           |
+| 🛏️ <a href="#-bed-allocation-scheduling">Bed Allocation Scheduling</a> | Allows Unassigned, Pinning                                               |
+| 🛫 <a href="#-flight-crew-scheduling">Flight Crew Scheduling</a>        | Justifications, Overlapping Joiner                                       |
+| 👥 <a href="#-meeting-scheduling">Meeting Scheduling</a>                | TimeGrain, Justifications                                                |
+| ✅ <a href="#-task-assigning">Task Assigning</a>                         | Chained Through Time, Allows Unassigned                                  |
+| 📆 <a href="#-project-job-scheduling">Project Job Scheduling</a>        | Shadow Variables, Strength Comparator, Pinning                           |
+| 🏆 <a href="#-sports-league-scheduling">Sports League Scheduling</a>    | Consecutive Sequences, Justifications                                    |
+| 🏅 <a href="#-tournament-scheduling">Tournament Scheduling</a>          | Pinning, Load Balancing                                                  |
 
 > [!NOTE]
 > The implementations in this repository serve as a starting point and/or inspiration when creating your own application.
@@ -40,7 +40,7 @@ You can find the resulting projects for each of the guides in the `getting start
 
 - [Service](getting-started/service) (Java, Maven, Quarkus)
 - [Library: Core](getting-started/hello-world) (Java, Maven)
-- [Library: Quarkus Integration](getting-started/quarkus-integration) (Java, Maven, Quarkus)
+- [Library: Quarkus Integration](getting-started/quarkus-integration/README.md) (Java, Maven or Gradle, Quarkus)
 - [Library: Quarkus Integration](getting-started/quarkus-integration-kotlin) (Kotlin, Maven, Quarkus)
 - [Library: Spring Boot Integration](getting-started/spring-boot-integration/README.md) (Java, Maven, Spring)
 
@@ -114,7 +114,8 @@ Assign lessons to timeslots and rooms to produce a better schedule for teachers 
 ![School Timetabling Screenshot](use-cases/school-timetabling/school-timetabling-screenshot.png)
 
 - [View constraints](use-cases/school-timetabling/README.md#constraints)
-- [Run quarkus-school-timetabling](use-cases/school-timetabling/README.md) (Java, Maven or Gradle, Quarkus)
+- [Run quarkus-school-timetabling](use-cases/school-timetabling/README.md) (Java, Maven, Quarkus)
+- [Run quarkus-integration](getting-started/quarkus-integration/README.md) (Java, Maven or Gradle, Quarkus)
 - [Run spring-boot-integration](getting-started/spring-boot-integration/README.md) (Java, Maven or Gradle, Spring Boot)
 - [Run quarkus-integration-kotlin](getting-started/quarkus-integration-kotlin/README.md) (Kotlin, Maven, Quarkus)
 
