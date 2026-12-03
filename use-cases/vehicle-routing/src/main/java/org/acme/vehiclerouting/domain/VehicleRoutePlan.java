@@ -12,8 +12,8 @@ import ai.timefold.solver.core.api.domain.valuerange.ValueRangeProvider;
 import ai.timefold.solver.core.api.score.HardMediumSoftScore;
 import ai.timefold.solver.service.definition.api.metrics.InputMetricsAware;
 import ai.timefold.solver.service.definition.api.metrics.OutputMetricsAware;
-import ai.timefold.solver.service.maps.api.model.Location;
-import ai.timefold.solver.service.maps.service.integration.api.LocationsAwareSolverModel;
+import ai.timefold.solver.service.maps.definition.api.model.Location;
+import ai.timefold.solver.service.maps.definition.api.model.LocationsAwareSolverModel;
 
 import org.acme.vehiclerouting.dto.input.VehicleRoutePlanInputMetrics;
 import org.acme.vehiclerouting.dto.output.VehicleRoutePlanOutputMetrics;

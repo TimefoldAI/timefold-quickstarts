@@ -38,7 +38,7 @@ Driving time between locations is not computed by this quickstart's own code: it
 Timefold Platform's **map service**.
 
 Every location in the model - a vehicle's home location (`Vehicle.getHomeLocation()`) and a visit's
-location (`Visit.getLocation()`) - is an `ai.timefold.solver.service.maps.api.model.Location`, and
+location (`Visit.getLocation()`) - is an `ai.timefold.solver.service.maps.definition.api.model.Location`, and
 both `Vehicle` and `Visit` implement `LocationAware` to expose it. Calling
 `location.getTravelTimeTo(otherLocation)` returns the driving time between the two, once the map
 service has built a travel time matrix that covers them; this is what

@@ -23,7 +23,7 @@ Distance between locations is not computed by this quickstart's own code: it com
 Timefold Platform's **map service**.
 
 Every location in the model - a facility's location (`Facility.getLocation()`) and a consumer's
-location (`Consumer.getLocation()`) - is an `ai.timefold.solver.service.maps.api.model.Location`.
+location (`Consumer.getLocation()`) - is an `ai.timefold.solver.service.maps.definition.api.model.Location`.
 Calling `location.getDistanceTo(otherLocation)` returns the distance between the two, once the map
 service has built a distance matrix that covers them; this is what
 `Consumer.distanceFromFacility()`, and through it the distance from facility constraint, calls.
