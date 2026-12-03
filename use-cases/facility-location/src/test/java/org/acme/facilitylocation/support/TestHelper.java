@@ -3,9 +3,9 @@ package org.acme.facilitylocation.support;
 import java.util.ArrayList;
 import java.util.List;
 
-import ai.timefold.solver.service.maps.api.model.Location;
+import ai.timefold.solver.service.maps.definition.api.model.Location;
 import ai.timefold.solver.service.maps.haversine.impl.HaversineTravelTimeAndDistanceMatrixProvider;
-import ai.timefold.solver.service.maps.service.test.api.TestDistanceCalculator;
+import ai.timefold.solver.service.maps.service.test.preview.api.TestDistanceCalculator;
 
 import org.acme.facilitylocation.domain.Consumer;
 import org.acme.facilitylocation.domain.Facility;
