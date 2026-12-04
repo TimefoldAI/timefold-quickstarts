@@ -5,14 +5,17 @@ import java.util.Optional;
 
 import ai.timefold.solver.core.api.domain.solution.ConstraintWeightOverrides;
 import ai.timefold.solver.core.api.domain.solution.PlanningEntityCollectionProperty;
+import ai.timefold.solver.core.api.domain.solution.PlanningScore;
 import ai.timefold.solver.core.api.domain.solution.PlanningSolution;
 import ai.timefold.solver.core.api.domain.solution.ProblemFactCollectionProperty;
 import ai.timefold.solver.core.api.domain.valuerange.ValueRangeProvider;
 import ai.timefold.solver.core.api.score.HardMediumSoftScore;
-import ai.timefold.solver.service.definition.api.AbstractSimpleModel;
+import ai.timefold.solver.service.definition.api.SolverModel;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @PlanningSolution
-public class Timetable extends AbstractSimpleModel {
+public class Timetable implements SolverModel<HardMediumSoftScore> {
 
     @ValueRangeProvider
     @ProblemFactCollectionProperty
@@ -22,6 +25,9 @@ public class Timetable extends AbstractSimpleModel {
     private List<Room> rooms;
     @PlanningEntityCollectionProperty
     private List<Lesson> lessons;
+    @JsonIgnore
+    @PlanningScore
+    private HardMediumSoftScore score;
     private ConstraintWeightOverrides<HardMediumSoftScore> constraintWeightOverrides;
 
     public Timetable() {
@@ -55,6 +61,15 @@ public class Timetable extends AbstractSimpleModel {
 
     public void setLessons(List<Lesson> lessons) {
         this.lessons = lessons;
+    }
+
+    @Override
+    public HardMediumSoftScore getScore() {
+        return score;
+    }
+
+    public void setScore(HardMediumSoftScore score) {
+        this.score = score;
     }
 
     @Override
