@@ -499,10 +499,14 @@ public class ConferenceSchedulingConstraintProvider implements ConstraintProvide
     }
 
     // Talks that share content or a theme track should be scheduled on the same day.
+    // Two indexed streams instead of one filtered pair stream: a plain pair stream would visit every talk on each move.
     Constraint sameDayTalks(ConstraintFactory factory) {
-        return factory.forEachUniquePair(Talk.class)
-                .filter((talk1, talk2) -> !talk1.getTimeslot().isOnSameDayAs(talk2.getTimeslot()) &&
-                        (talk1.overlappingContentCount(talk2) > 0 || talk1.overlappingThemeTrackCount(talk2) > 0))
+        return factory.forEachUniquePair(Talk.class, containingAnyOf(Talk::getContentTags))
+                .filter((talk1, talk2) -> !talk1.getTimeslot().isOnSameDayAs(talk2.getTimeslot()))
+                .concat(factory.forEachUniquePair(Talk.class, containingAnyOf(Talk::getThemeTrackTags))
+                        // Pairs that share content come from the first stream; keep each pair once.
+                        .filter((talk1, talk2) -> !talk1.getTimeslot().isOnSameDayAs(talk2.getTimeslot())
+                                && talk1.overlappingContentCount(talk2) == 0))
                 .penalize(HardMediumSoftScore.ofSoft(10),
                         (talk1, talk2) -> (talk2.overlappingThemeTrackCount(talk1) + talk2.overlappingContentCount(talk1))
                                 * talk1.combinedDurationInMinutes(talk2))
