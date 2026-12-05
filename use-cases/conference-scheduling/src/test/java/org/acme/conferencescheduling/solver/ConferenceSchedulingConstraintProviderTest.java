@@ -440,6 +440,23 @@ class ConferenceSchedulingConstraintProviderTest {
     }
 
     @Test
+    void sameDayTalksPenalizesEachPairOnce() {
+        var room = aRoom("0");
+        Talk talk1 = aTalk("1").timeslot(MONDAY_9_TO_10).room(room).contentTags(sequencedSet("a", "b"))
+                .themeTrackTags(sequencedSet("t")).build();
+        Talk talk2 = aTalk("2").timeslot(TUESDAY_9_TO_10).room(room).contentTags(sequencedSet("a", "b"))
+                .themeTrackTags(sequencedSet("t")).build();
+        Talk themeOnly = aTalk("3").timeslot(TUESDAY_9_TO_10).room(room).contentTags(sequencedSet("x"))
+                .themeTrackTags(sequencedSet("t")).build();
+        Talk contentOnly = aTalk("4").timeslot(TUESDAY_9_TO_10).room(room).contentTags(sequencedSet("a"))
+                .themeTrackTags(sequencedSet("u")).build();
+
+        constraintVerifier.verifyThat(ConferenceSchedulingConstraintProvider::sameDayTalks)
+                .given(talk1, talk2, themeOnly, contentOnly)
+                .penalizesBy(600); // talk1/talk2 (1 + 2) * 120 + talk1/themeOnly 120 + talk1/contentOnly 120
+    }
+
+    @Test
     void popularTalks() {
         var smallerRoom = aRoom("0").capacity(10);
         var biggerRoom = aRoom("1").capacity(20);

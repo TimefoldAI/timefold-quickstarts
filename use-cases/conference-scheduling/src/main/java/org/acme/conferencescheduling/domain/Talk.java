@@ -3,6 +3,7 @@ package org.acme.conferencescheduling.domain;
 import static java.util.Collections.emptyList;
 
 import java.util.Collection;
+import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Objects;
@@ -20,23 +21,25 @@ public class Talk {
     private String code;
     private String title;
     private TalkType talkType;
+    private static final SequencedSet<?> EMPTY_SET = Collections.unmodifiableSequencedSet(new LinkedHashSet<>(0));
+
     private List<Speaker> speakers = emptyList();
-    private SequencedSet<String> themeTrackTags = new LinkedHashSet<>();
-    private SequencedSet<String> sectorTags = new LinkedHashSet<>();
-    private SequencedSet<String> audienceTypes = new LinkedHashSet<>();
+    private SequencedSet<String> themeTrackTags;
+    private SequencedSet<String> sectorTags;
+    private SequencedSet<String> audienceTypes;
     private int audienceLevel;
-    private SequencedSet<String> contentTags = new LinkedHashSet<>();
+    private SequencedSet<String> contentTags;
     private String language;
-    private SequencedSet<String> requiredTimeslotTags = new LinkedHashSet<>();
-    private SequencedSet<String> preferredTimeslotTags = new LinkedHashSet<>();
-    private SequencedSet<String> prohibitedTimeslotTags = new LinkedHashSet<>();
-    private SequencedSet<String> undesiredTimeslotTags = new LinkedHashSet<>();
-    private SequencedSet<String> requiredRoomTags = new LinkedHashSet<>();
-    private SequencedSet<String> preferredRoomTags = new LinkedHashSet<>();
-    private SequencedSet<String> prohibitedRoomTags = new LinkedHashSet<>();
-    private SequencedSet<String> undesiredRoomTags = new LinkedHashSet<>();
-    private SequencedSet<String> mutuallyExclusiveTalksTags = new LinkedHashSet<>();
-    private SequencedSet<Talk> prerequisiteTalks = new LinkedHashSet<>();
+    private SequencedSet<String> requiredTimeslotTags;
+    private SequencedSet<String> preferredTimeslotTags;
+    private SequencedSet<String> prohibitedTimeslotTags;
+    private SequencedSet<String> undesiredTimeslotTags;
+    private SequencedSet<String> requiredRoomTags;
+    private SequencedSet<String> preferredRoomTags;
+    private SequencedSet<String> prohibitedRoomTags;
+    private SequencedSet<String> undesiredRoomTags;
+    private SequencedSet<String> mutuallyExclusiveTalksTags;
+    private SequencedSet<Talk> prerequisiteTalks;
     private int favoriteCount;
     private int crowdControlRisk;
 
@@ -93,7 +96,12 @@ public class Talk {
     }
 
     public int overlappingThemeTrackCount(Talk other) {
-        return overlappingCount(themeTrackTags, other.themeTrackTags);
+        return overlappingCount(getThemeTrackTags(), other.getThemeTrackTags());
+    }
+
+    @SuppressWarnings("unchecked")
+    private static <T> SequencedSet<T> emptyIfNull(SequencedSet<T> set) {
+        return set == null ? (SequencedSet<T>) EMPTY_SET : set;
     }
 
     private static <T> int overlappingCount(Collection<T> left, Collection<T> right) {
@@ -110,16 +118,16 @@ public class Talk {
     }
 
     public int overlappingSectorCount(Talk other) {
-        return overlappingCount(sectorTags, other.sectorTags);
+        return overlappingCount(getSectorTags(), other.getSectorTags());
     }
 
     public int overlappingAudienceTypeCount(Talk other) {
-        return overlappingCount(audienceTypes, other.audienceTypes);
+        return overlappingCount(getAudienceTypes(), other.getAudienceTypes());
 
     }
 
     public int overlappingContentCount(Talk other) {
-        return overlappingCount(contentTags, other.contentTags);
+        return overlappingCount(getContentTags(), other.getContentTags());
 
     }
 
@@ -127,7 +135,7 @@ public class Talk {
         if (timeslot == null) {
             return 0;
         }
-        return missingCount(requiredTimeslotTags, timeslot.getTags());
+        return missingCount(getRequiredTimeslotTags(), timeslot.getTags());
 
     }
 
@@ -151,28 +159,28 @@ public class Talk {
         if (timeslot == null) {
             return 0;
         }
-        return missingCount(preferredTimeslotTags, timeslot.getTags());
+        return missingCount(getPreferredTimeslotTags(), timeslot.getTags());
     }
 
     public int prevailingProhibitedTimeslotTagCount() {
         if (timeslot == null) {
             return 0;
         }
-        return overlappingCount(prohibitedTimeslotTags, timeslot.getTags());
+        return overlappingCount(getProhibitedTimeslotTags(), timeslot.getTags());
     }
 
     public int prevailingUndesiredTimeslotTagCount() {
         if (timeslot == null) {
             return 0;
         }
-        return overlappingCount(undesiredTimeslotTags, timeslot.getTags());
+        return overlappingCount(getUndesiredTimeslotTags(), timeslot.getTags());
     }
 
     public int missingRequiredRoomTagCount() {
         if (room == null) {
             return 0;
         }
-        return missingCount(requiredRoomTags, room.tags());
+        return missingCount(getRequiredRoomTags(), room.tags());
 
     }
 
@@ -180,14 +188,14 @@ public class Talk {
         if (room == null) {
             return 0;
         }
-        return missingCount(preferredRoomTags, room.tags());
+        return missingCount(getPreferredRoomTags(), room.tags());
     }
 
     public int prevailingProhibitedRoomTagCount() {
         if (room == null) {
             return 0;
         }
-        return overlappingCount(prohibitedRoomTags, room.tags());
+        return overlappingCount(getProhibitedRoomTags(), room.tags());
 
     }
 
@@ -195,7 +203,7 @@ public class Talk {
         if (room == null) {
             return 0;
         }
-        return overlappingCount(undesiredRoomTags, room.tags());
+        return overlappingCount(getUndesiredRoomTags(), room.tags());
     }
 
     public int missingSpeakerRequiredTimeslotTagCount() {
@@ -294,7 +302,7 @@ public class Talk {
     }
 
     public int overlappingMutuallyExclusiveTalksTagCount(Talk other) {
-        return overlappingCount(mutuallyExclusiveTalksTags, other.mutuallyExclusiveTalksTags);
+        return overlappingCount(getMutuallyExclusiveTalksTags(), other.getMutuallyExclusiveTalksTags());
     }
 
     public Integer getDurationInMinutes() {
@@ -338,15 +346,15 @@ public class Talk {
     }
 
     public SequencedSet<String> getThemeTrackTags() {
-        return themeTrackTags;
+        return emptyIfNull(themeTrackTags);
     }
 
     public SequencedSet<String> getSectorTags() {
-        return sectorTags;
+        return emptyIfNull(sectorTags);
     }
 
     public SequencedSet<String> getAudienceTypes() {
-        return audienceTypes;
+        return emptyIfNull(audienceTypes);
     }
 
     public int getAudienceLevel() {
@@ -354,7 +362,7 @@ public class Talk {
     }
 
     public SequencedSet<String> getContentTags() {
-        return contentTags;
+        return emptyIfNull(contentTags);
     }
 
     public String getLanguage() {
@@ -362,19 +370,19 @@ public class Talk {
     }
 
     public SequencedSet<String> getRequiredTimeslotTags() {
-        return requiredTimeslotTags;
+        return emptyIfNull(requiredTimeslotTags);
     }
 
     public SequencedSet<String> getPreferredTimeslotTags() {
-        return preferredTimeslotTags;
+        return emptyIfNull(preferredTimeslotTags);
     }
 
     public SequencedSet<String> getProhibitedTimeslotTags() {
-        return prohibitedTimeslotTags;
+        return emptyIfNull(prohibitedTimeslotTags);
     }
 
     public SequencedSet<String> getUndesiredTimeslotTags() {
-        return undesiredTimeslotTags;
+        return emptyIfNull(undesiredTimeslotTags);
     }
 
     public boolean isScheduled() {
@@ -382,27 +390,27 @@ public class Talk {
     }
 
     public SequencedSet<String> getRequiredRoomTags() {
-        return requiredRoomTags;
+        return emptyIfNull(requiredRoomTags);
     }
 
     public SequencedSet<String> getPreferredRoomTags() {
-        return preferredRoomTags;
+        return emptyIfNull(preferredRoomTags);
     }
 
     public SequencedSet<String> getProhibitedRoomTags() {
-        return prohibitedRoomTags;
+        return emptyIfNull(prohibitedRoomTags);
     }
 
     public SequencedSet<String> getUndesiredRoomTags() {
-        return undesiredRoomTags;
+        return emptyIfNull(undesiredRoomTags);
     }
 
     public SequencedSet<String> getMutuallyExclusiveTalksTags() {
-        return mutuallyExclusiveTalksTags;
+        return emptyIfNull(mutuallyExclusiveTalksTags);
     }
 
     public SequencedSet<Talk> getPrerequisiteTalks() {
-        return prerequisiteTalks;
+        return emptyIfNull(prerequisiteTalks);
     }
 
     public int getFavoriteCount() {
