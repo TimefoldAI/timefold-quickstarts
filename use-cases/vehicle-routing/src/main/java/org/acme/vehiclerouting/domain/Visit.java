@@ -31,8 +31,6 @@ public class Visit implements LocationAware {
     private Visit previousVisit;
     @ShadowVariable(supplierName = "timingsSupplier")
     private Timings timings;
-    @ShadowVariable(supplierName = "cumulativeDemandSupplier")
-    private Integer cumulativeDemand;
 
     public Visit() {
     }
@@ -98,26 +96,6 @@ public class Visit implements LocationAware {
         var startServiceTime = arrivalTime.isBefore(minStartTime) ? minStartTime : arrivalTime;
         return new Timings(arrivalTime, startServiceTime, startServiceTime.plus(serviceDuration),
                 previousCumulativeDrivingTimeSeconds + drivingTimeSeconds);
-    }
-
-    /**
-     * Kept apart from {@link Timings} because it does not depend on them: a change that only affects
-     * the timings does not recalculate the demand.
-     *
-     * @return the demand of the whole route up to and including this visit; null while this visit is
-     *         unassigned or its predecessor's demand is not computed yet
-     */
-    @SuppressWarnings("unused")
-    @ShadowSources({ "vehicle", "previousVisit.cumulativeDemand" })
-    public Integer cumulativeDemandSupplier() {
-        if (vehicle == null) {
-            return null;
-        }
-        if (previousVisit == null) {
-            return demand;
-        }
-        Integer previousCumulativeDemand = previousVisit.getCumulativeDemand();
-        return previousCumulativeDemand == null ? null : previousCumulativeDemand + demand;
     }
 
     public OffsetDateTime getArrivalTime() {
@@ -253,14 +231,6 @@ public class Visit implements LocationAware {
 
     public void setTimings(Timings timings) {
         this.timings = timings;
-    }
-
-    public Integer getCumulativeDemand() {
-        return cumulativeDemand;
-    }
-
-    public void setCumulativeDemand(Integer cumulativeDemand) {
-        this.cumulativeDemand = cumulativeDemand;
     }
 
     /**

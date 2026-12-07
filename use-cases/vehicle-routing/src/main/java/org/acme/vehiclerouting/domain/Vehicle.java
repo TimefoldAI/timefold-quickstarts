@@ -68,16 +68,14 @@ public class Vehicle implements LocationAware {
     }
 
     /**
-     * @return the demand of the whole route, 0 when it has no visits or while the cumulative demand
-     *         shadow of its last visit is not computed yet
+     * @return the demand of the whole route, 0 when it has no visits
      */
     public int getTotalDemand() {
-        if (visits.isEmpty()) {
-            return 0;
+        int totalDemand = 0;
+        for (int i = 0; i < visits.size(); i++) {
+            totalDemand += visits.get(i).getDemand();
         }
-        Visit lastVisit = visits.get(visits.size() - 1);
-        Integer cumulativeDemand = lastVisit.getCumulativeDemand();
-        return cumulativeDemand == null ? 0 : cumulativeDemand;
+        return totalDemand;
     }
 
     /**
