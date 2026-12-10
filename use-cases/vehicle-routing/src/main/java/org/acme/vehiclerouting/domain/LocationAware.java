@@ -1,6 +1,6 @@
 package org.acme.vehiclerouting.domain;
 
-import ai.timefold.solver.service.maps.api.model.Location;
+import ai.timefold.solver.service.maps.definition.api.model.Location;
 
 public interface LocationAware {
 

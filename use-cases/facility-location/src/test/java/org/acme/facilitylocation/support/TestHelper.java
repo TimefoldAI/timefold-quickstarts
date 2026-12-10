@@ -3,9 +3,9 @@ package org.acme.facilitylocation.support;
 import java.util.ArrayList;
 import java.util.List;
 
-import ai.timefold.solver.service.maps.api.model.Location;
+import ai.timefold.solver.service.maps.definition.api.model.Location;
 import ai.timefold.solver.service.maps.haversine.impl.HaversineTravelTimeAndDistanceMatrixProvider;
-import ai.timefold.solver.service.maps.service.test.api.TestDistanceCalculator;
+import ai.timefold.solver.service.maps.service.test.preview.api.TestDistanceCalculator;
 
 import org.acme.facilitylocation.domain.Consumer;
 import org.acme.facilitylocation.domain.Facility;
@@ -56,7 +56,7 @@ public final class TestHelper {
      */
     public static long distanceMeters(double fromLatitude, double fromLongitude, double toLatitude,
             double toLongitude) {
-        return provider.calculateDistance(new Location(fromLatitude, fromLongitude), new Location(toLatitude, toLongitude));
+        return provider.calculateDistance(Location.of(fromLatitude, fromLongitude), Location.of(toLatitude, toLongitude));
     }
 
     public static FacilityPlan initDistanceMap(FacilityPlan plan) {
@@ -134,7 +134,7 @@ public final class TestHelper {
         }
 
         public Facility build() {
-            return new Facility(id, new Location(latitude, longitude), setupCost, capacity);
+            return new Facility(id, Location.of(latitude, longitude), setupCost, capacity);
         }
     }
 
@@ -170,7 +170,7 @@ public final class TestHelper {
         // consumers built from the same FacilityBuilder still land in the same groupBy(Consumer::getFacility)
         // group, exactly as they would during solving.
         public Consumer build() {
-            Consumer consumer = new Consumer(id, new Location(latitude, longitude), demand);
+            Consumer consumer = new Consumer(id, Location.of(latitude, longitude), demand);
             consumer.setFacility(facility == null ? null : facility.build());
             return consumer;
         }

@@ -15,7 +15,7 @@ import ai.timefold.solver.core.api.domain.solution.ConstraintWeightOverrides;
 import ai.timefold.solver.core.api.score.HardMediumSoftScore;
 import ai.timefold.solver.service.definition.api.conversion.ModelConvertor;
 import ai.timefold.solver.service.definition.api.dto.dataset.ModelConfig;
-import ai.timefold.solver.service.maps.api.model.Location;
+import ai.timefold.solver.service.maps.definition.api.model.Location;
 
 import org.acme.vehiclerouting.domain.Vehicle;
 import org.acme.vehiclerouting.domain.VehicleRoutePlan;
@@ -84,7 +84,7 @@ public class VehicleRoutePlanModelConvertor implements
     }
 
     private static Location toLocation(LocationInputDTO dto) {
-        return new Location(dto.latitude(), dto.longitude());
+        return Location.of(dto.latitude(), dto.longitude());
     }
 
     private static Vehicle toVehicle(VehicleInputDTO dto) {
