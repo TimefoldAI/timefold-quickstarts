@@ -4,7 +4,7 @@ plugins {
 }
 
 def quarkusVersion = "3.40.1.2"
-def timefoldVersion = "999-SNAPSHOT"
+def timefoldVersion = "2.9.0"
 def enterprise = System.properties['enterprise'] ?: ''
 
 group = "org.acme"
