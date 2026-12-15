@@ -1,0 +1,3 @@
+@import "@timefoldai/viz-react/theme.css";
+/* The viz-react components only carry Tailwind class names; scanning its dist generates their CSS. */
+@source "../node_modules/@timefoldai/viz-react/dist";

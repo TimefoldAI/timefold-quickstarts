@@ -34,6 +34,10 @@ affinity with a task's customer speeds up or slows down how long that task takes
    sdk install maven
    ```
 
+2. Install [Node.js](https://nodejs.org) 22.12 or later.
+   The web UI in `src/main/webui` is a React app, built and served by [Quarkus Quinoa](https://docs.quarkiverse.io/quarkus-quinoa/dev/index.html):
+   `mvn package` runs its npm build, and `mvn quarkus:dev` runs its Vite dev server with hot reload.
+
 ## Run the application
 
 1. Git clone the timefold-quickstarts repo and navigate to this directory:

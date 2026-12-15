@@ -6,6 +6,11 @@ bin
 # Quarkus JIB file
 jib
 
+# Web UI (see CONTRIBUTING.adoc): npm installs and Vite builds are never committed,
+# only package.json and package-lock.json. Quinoa's .quinoa/ folder is covered by ".*" below.
+node_modules/
+**/src/main/webui/dist/
+
 # Eclipse, Netbeans and IntelliJ files
 .*
 !/.github

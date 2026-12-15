@@ -97,7 +97,7 @@ through - before calling `SolutionManager.recommendAssignment(...)`.
 
 **Applying** a recommendation deliberately has no endpoint. The route list *is* the assignment, so
 putting the visit at the recommended position is an edit to that list, which the caller makes itself
-- the UI does, in `visualize.js` - and the result is a plan like any other. What such an edit cannot
+- the UI does, in `src/main/webui/src/routePlan.ts` (`applyRecommendation`) - and the result is a plan like any other. What such an edit cannot
 work out on its own is cleared instead of left stale: the driving and arrival times of the stops from
 the insertion point onwards, which come from the map service's travel time matrix, and the score,
 which comes from the solver. Both show as `?` until the plan is solved again. A vehicle's load is a
@@ -111,14 +111,15 @@ visit is not silently dropped on the way to the solver.
 > Edition the endpoint is still there, but answers `501 Not Implemented` with a message saying so;
 > run the quickstart with the enterprise profile (see below) to see it work.
 
-In the UI, **double-click anywhere on the map** to add a visit there: fill in its name, demand, time
-window and service duration, press *Get recommendations*, pick one of the options - each expands into
-the constraint-by-constraint score difference it would make - and press *Accept*. The gesture is off
-while a run is solving, because a run in flight overwrites the plan every two seconds.
+In the UI, press **Add visit** on the *Map* page: fill in its name, location (latitude and longitude,
+starting at the centre of the plan; a green marker on the map shows where it is), demand, time window
+and service duration, press *Get recommendations*, pick one of the options - each expands into the
+constraint-by-constraint score difference it would make - and press *Accept*. The button is off while
+a run is solving, because a run in flight keeps overwriting the plan.
 
-The flow is deliberately absent when the page runs **on the Timefold Platform** (`?onPlatform`, see
-`shared/platform-integration.js`): there the plan belongs to the platform's own run, and changing it
-from an embedded visualization is not this page's job.
+The flow is deliberately absent when the page runs **on the Timefold Platform**: there the plan
+belongs to the platform's own run, and changing it from an embedded visualization is not this page's
+job.
 
 ## Prerequisites
 
@@ -128,6 +129,10 @@ from an embedded visualization is not this page's job.
    sdk install java
    sdk install maven
    ```
+
+2. Install [Node.js](https://nodejs.org) 22.12 or later.
+   The web UI in `src/main/webui` is a React app, built and served by [Quarkus Quinoa](https://docs.quarkiverse.io/quarkus-quinoa/dev/index.html):
+   `mvn package` runs its npm build, and `mvn quarkus:dev` runs its Vite dev server with hot reload.
 
 ## Run the application
 

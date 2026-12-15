@@ -48,6 +48,13 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
           cache: 'maven'
+      # The use-cases build their React UI with npm during the Maven build (Quinoa).
+      - name: "Setup Node.js"
+        uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+          cache: 'npm'
+          cache-dependency-path: 'timefold-quickstarts/use-cases/*/src/main/webui/package-lock.json'
 
       - name: Set up Maven
         uses: stCarolas/setup-maven@d6af6abeda15e98926a57b5aa970a96bb37f97d1 # v5
@@ -95,15 +102,15 @@ jobs:
           git push origin $RELEASE_BRANCH_NAME-bump
           gh pr create --reviewer triceo --base $STABLE_BRANCH --head $RELEASE_BRANCH_NAME-bump --title "build: release version $JAVA_VERSION" --body-file .github/workflows/release-pr-body.md
 
-      # Push 999-SNAPSHOT to the release branch by JRELEASER, who is allowed to push to protected branches.
-      - name: Put back the 999-SNAPSHOT version on the release branch
+      # Push 2.9.0 to the release branch by JRELEASER, who is allowed to push to protected branches.
+      - name: Put back the 2.9.0 version on the release branch
         working-directory: ./timefold-quickstarts
         env:
           GITHUB_TOKEN: ${{ secrets.JRELEASER_GITHUB_TOKEN }}
         run: |
           git checkout $RELEASE_BRANCH_NAME
           export OLD_JAVA_VERSION="$(find . -name pom.xml -exec grep '<version.ai.timefold.solver>' {} \;|tail -n 1|cut -d\> -f1 --complement|cut -d\< -f1)"
-          export NEW_JAVA_VERSION="999-SNAPSHOT"
+          export NEW_JAVA_VERSION="2.9.0"
           .github/scripts/change_versions.sh
           git commit -am "build: move back to version $NEW_JAVA_VERSION"
           git push origin $RELEASE_BRANCH_NAME

@@ -16,6 +16,17 @@
   <properties>
     <revision>0.0.1</revision>
     <maven.compiler.release>21</maven.compiler.release>
+    <quinoa.version>2.9.3</quinoa.version>
   </properties>
+
+  <dependencies>
+    <!-- Builds the React UI in src/main/webui (npm ci + npm run build) as part of the Maven
+         build and serves it; in quarkus:dev it runs the Vite dev server instead. -->
+    <dependency>
+      <groupId>io.quarkiverse.quinoa</groupId>
+      <artifactId>quarkus-quinoa</artifactId>
+      <version>${quinoa.version}</version>
+    </dependency>
+  </dependencies>
 
 </project>

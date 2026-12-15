@@ -1,0 +1,83 @@
+/* Employee-scheduling-specific styling, on top of shared/timefold-quickstart.css and vis-timeline.
+   Colors come from the Timefold brand palette: a light tint for the fill, the full color as an accent
+   edge and a darker shade for text, so labels stay readable on every state. */
+
+:root {
+    --shift-neutral: #4f62f5;
+    --shift-neutral-tint: #eceefe;
+    --shift-neutral-text: #2f3db8;
+    --shift-desired: #00c85e;
+    --shift-desired-tint: #e0f8eb;
+    --shift-desired-text: #00753a;
+    --shift-undesired: #fc6d00;
+    --shift-undesired-tint: #fff0e5;
+    --shift-undesired-text: #a84800;
+    --shift-unavailable: #f51515;
+    --shift-unavailable-tint: #fee8e8;
+    --shift-unavailable-text: #b80f0f;
+}
+
+/* Shifts */
+.vis-item.shift {
+    color: #12131c;
+    background-color: var(--shift-tint);
+    border: 1px solid var(--shift-color);
+    border-left-width: 4px;
+    border-radius: 6px;
+}
+
+.vis-item.shift.vis-selected {
+    box-shadow: 0 0 0 2px var(--shift-color);
+}
+
+.vis-item.shift .card-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.shift-neutral { --shift-color: var(--shift-neutral); --shift-tint: var(--shift-neutral-tint); }
+.shift-desired { --shift-color: var(--shift-desired); --shift-tint: var(--shift-desired-tint); }
+.shift-undesired { --shift-color: var(--shift-undesired); --shift-tint: var(--shift-undesired-tint); }
+.shift-unavailable { --shift-color: var(--shift-unavailable); --shift-tint: var(--shift-unavailable-tint); }
+
+.vis-item.shift.shift-unassigned {
+    --shift-color: var(--shift-unavailable);
+    background-color: #ffffff;
+    border-style: dashed;
+    border-left-style: solid;
+}
+
+/* The employee's desired, undesired and unavailable days, behind the shifts */
+.vis-item.vis-background.date-band .card-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.25rem 0.4rem;
+}
+
+.vis-item.vis-background.date-band.shift-desired { background-color: var(--shift-desired-tint); color: var(--shift-desired-text); }
+.vis-item.vis-background.date-band.shift-undesired { background-color: var(--shift-undesired-tint); color: var(--shift-undesired-text); }
+.vis-item.vis-background.date-band.shift-unavailable { background-color: var(--shift-unavailable-tint); color: var(--shift-unavailable-text); }
+
+/* Skill badges */
+.skill-badge {
+    font-weight: 600;
+    border: 1px solid transparent;
+}
+
+.skill-badge.skill-neutral {
+    color: #4900f8;
+    background-color: #ede5fe;
+}
+
+.skill-badge.skill-matching {
+    color: var(--shift-desired-text);
+    background-color: #ffffff;
+    border-color: var(--shift-desired);
+}
+
+.skill-badge.skill-missing {
+    color: #ffffff;
+    background-color: var(--shift-unavailable);
+}

@@ -1,0 +1,35 @@
+{
+    "name": "order-picking-ui",
+    "private": true,
+    "type": "module",
+    "engines": {
+        "node": ">=22.12"
+    },
+    "scripts": {
+        "dev": "vite",
+        "build": "tsc -b && vite build",
+        "typecheck": "tsc -b",
+        "test": "vitest run"
+    },
+    "dependencies": {
+        "@js-joda/core": "6.3.0",
+        "@timefoldai/viz-core": "0.3.3",
+        "@timefoldai/viz-platform": "0.3.3",
+        "@timefoldai/viz-react": "0.3.3",
+        "react": "19.3.0",
+        "react-dom": "19.3.0",
+        "react-icons": "5.7.0"
+    },
+    "devDependencies": {
+        "@tailwindcss/vite": "4.3.3",
+        "@timefoldai/viz-cli": "0.3.3",
+        "@types/node": "26.2.0",
+        "@types/react": "19.2.18",
+        "@types/react-dom": "19.2.5",
+        "@vitejs/plugin-react": "6.1.1",
+        "tailwindcss": "4.3.3",
+        "typescript": "5.9.3",
+        "vite": "8.3.0",
+        "vitest": "5.1.2"
+    }
+}
