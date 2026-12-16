@@ -56,7 +56,7 @@ Find the most efficient routes for vehicles to reach visits, considering vehicle
 - [Run quarkus-vehicle-routing](use-cases/vehicle-routing/README.md) (Java, Maven, Quarkus)
 
 > [!TIP]
->  <img src="https://docs.timefold.ai/_/img/models/field-service-routing.svg" align="right" width="50px" /> [Check out our off-the-shelf model for Field Service Routing](https://app.timefold.ai/models/field-service-routing). This model goes beyond basic Vehicle Routing and supports additional constraints such as priorities, skills, fairness and more.
+>  <img src="https://docs.timefold.ai/_/img/models/field-service-routing.svg" align="right" width="50px" /> [Check out our Expert model for Field Service Routing](https://app.timefold.ai/models/field-service-routing). This model goes beyond basic Vehicle Routing and supports additional constraints such as priorities, skills, fairness, and more.
 
 ---
 
@@ -70,7 +70,7 @@ Schedule shifts to employees, accounting for employee availability and shift ski
 - [Run quarkus-employee-scheduling](use-cases/employee-scheduling/README.md) (Java, Maven, Quarkus)
 
 > [!TIP]
->  <img src="https://docs.timefold.ai/_/img/models/employee-shift-scheduling.svg" align="right" width="50px" /> [Check out our off-the-shelf model for Employee Shift Scheduling](https://app.timefold.ai/models/employee-scheduling). This model supports many additional constraints such as skills, pairing employees, fairness and more.
+>  <img src="https://docs.timefold.ai/_/img/models/employee-shift-scheduling.svg" align="right" width="50px" /> [Check out our Expert model for Employee Shift Scheduling](https://app.timefold.ai/models/employee-scheduling). This model supports many additional constraints such as skills, pairing employees, fairness, and more.
 
 ---
 
